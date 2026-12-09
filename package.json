@@ -1,0 +1,47 @@
+{
+  "name": "locket",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "plat dev",
+    "build": "plat build",
+    "deploy": "plat deploy",
+    "test": "vitest run",
+    "test:integration": "plat test",
+    "test:e2e": "playwright test",
+    "typecheck": "effect-tsgo tsc --noEmit && effect-tsgo tsc --noEmit -p web/tsconfig.json && effect-tsgo tsc --noEmit -p e2e/tsconfig.json",
+    "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "@eric-minassian/design": "github:eric-minassian/design#release",
+    "@ericminassian/platform": "^0.14.0",
+    "effect": "~4.2.0",
+    "lucide-react": "^1.88.0"
+  },
+  "devDependencies": {
+    "@effect/atom-react": "~4.2.0",
+    "@effect/tsgo": "^0.74.1",
+    "@effect/vitest": "~4.2.0",
+    "@ericminassian/plat": "^0.14.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxfmt": "^0.78.0",
+    "oxlint": "^1.93.0",
+    "oxlint-tsgolint": "^7.0.2007",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "scheduler": "^0.28.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

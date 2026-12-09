@@ -1,0 +1,32 @@
+# Test, build and deploy on the platform. PRs get a preview at
+# https://locket--pr-<n>.ericminassian.com (removed when the PR closes);
+# main deploys https://locket.ericminassian.com. No AWS credentials:
+# CI signs in to the platform with GitHub's OIDC token.
+name: platform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+# A new push to a PR cancels the run still testing or deploying its last one (a deployment the
+# platform already started finishes first, and the next waits for it); main's runs never cancel
+# each other, so every merge's prod deploy and smoke check runs.
+concurrency:
+  group: platform-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' }}
+
+jobs:
+  platform:
+    uses: eric-minassian/platform/.github/workflows/app.yml@main
+    with:
+      # Unset, jobs run on GitHub's ubuntu-latest. A private repo can run them on self-hosted Linux
+      # runners: set the repository variable RUNS_ON to their labels as JSON (`["self-hosted", "linux"]`).
+      # Never on a public repo, whose pull requests from forks would run code on those machines.
+      runs-on: ${{ vars.RUNS_ON }}
